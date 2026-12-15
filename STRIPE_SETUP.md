@@ -15,6 +15,24 @@ Environment Variables):
 | `STRIPE_WEBHOOK_SECRET` | Required for order confirmation emails. Verifies webhook requests; use a separate `whsec_...` secret for each webhook endpoint and Stripe mode. |
 | `RESEND_API_KEY` | Required for order confirmation emails. Authenticates SMTP sending through Resend. |
 | `SEND_EMAIL_FROM` | Required for order confirmation emails. Sender address, for example `We Make Kids Club <orders@wemakekidsclub.com>`. The domain must be verified in Resend. |
+| `GCP_SERVICE_ACCOUNT_EMAIL` | Google service account used to write order rows to Sheets. |
+| `GCP_PRIVATE_KEY` | Private key for that Google service account. Store it as a secret; escaped `\n` line breaks are supported. |
+| `GCP_PROJECT_ID` | Google Cloud project containing the service account. |
+| `GOOGLE_SHEETS_ID` | Existing spreadsheet ID for site forms. |
+| `ORDERS_GOOGLE_SHEETS_ID` | Separate spreadsheet ID dedicated to paid orders. Do not set this to the site-forms spreadsheet ID. |
+| `ORDERS_GOOGLE_SHEETS_RANGE` | Optional order tab range; defaults to `Orders!A:F`. |
+
+Paid orders are recorded in the separate Google spreadsheet configured by
+`ORDERS_GOOGLE_SHEETS_ID`. Create an `Orders` tab in that spreadsheet with
+these headers in row 1:
+`Order reference`, `Stripe Checkout Session`, `Created (UTC)`, `Items`,
+`Total`, `Mode`. Share the spreadsheet with the configured Google service
+account and grant it Editor access. The optional
+`ORDERS_GOOGLE_SHEETS_RANGE` variable defaults to `Orders!A:F`.
+Order-sheet writes are best-effort: a Sheets error is logged in Vercel and does
+not fail the Stripe webhook or customer confirmation. Since Stripe will treat
+that delivery as successful, check the Vercel logs and manually add any missing
+orders if a Sheets error is reported.
 
 `SITE_URL` is optional. The checkout route defaults to
 `https://wemakekidsclub.com`. Set it when testing a deployment on another

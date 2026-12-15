@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import Stripe from "stripe";
 import { sendEmail } from "../../utils/emails";
 import { getOrderReference } from "../../utils/order-reference";
+import { appendOrderRow } from "../../utils/sheet";
 
 export const prerender = false;
 
@@ -63,7 +64,42 @@ export const POST: APIRoute = async ({ request }) => {
       return Response.json({ received: true, paid: false });
     }
 
-    if (session.metadata?.order_confirmation_email_sent === "true") {
+    const currency = session.currency ?? "gbp";
+    const orderReference = getOrderReference(
+      session.client_reference_id,
+      session.id,
+    );
+    const items = session.line_items?.data ?? [];
+    let orderMetadata = { ...session.metadata };
+    if (orderMetadata.order_recorded !== "true") {
+      try {
+        const orderItems = items
+          .map((item) => `${item.description ?? "Store item"} × ${item.quantity ?? 1}`)
+          .join("; ");
+        await appendOrderRow(
+          [
+            orderReference,
+            session.id,
+            new Date(session.created * 1000).toISOString(),
+            orderItems,
+            formatAmount(session.amount_total ?? 0, currency),
+            session.livemode ? "Live" : "Test",
+          ],
+          orderReference,
+        );
+        orderMetadata = { ...orderMetadata, order_recorded: "true" };
+        await stripe.checkout.sessions.update(session.id, {
+          metadata: orderMetadata,
+        });
+      } catch (error) {
+        console.error(
+          `Could not record order ${orderReference} in Google Sheets:`,
+          error,
+        );
+      }
+    }
+
+    if (orderMetadata.order_confirmation_email_sent === "true") {
       return Response.json({ received: true, alreadySent: true });
     }
 
@@ -73,11 +109,6 @@ export const POST: APIRoute = async ({ request }) => {
       return Response.json({ received: true, emailSent: false });
     }
 
-    const currency = session.currency ?? "gbp";
-    const orderReference = getOrderReference(
-      session.client_reference_id,
-      session.id,
-    );
     const shippingAddress =
       session.shipping_details?.address ?? session.customer_details?.address;
     const shippingAddressLines = shippingAddress
@@ -95,7 +126,6 @@ export const POST: APIRoute = async ({ request }) => {
     const shippingAddressHtml = shippingAddressLines.length
       ? `<p>${shippingName ? `${escapeHtml(shippingName)}<br>` : ""}${shippingAddressLines.map(escapeHtml).join("<br>")}</p>`
       : "<p>We couldn't retrieve a shipping address for your order. Please contact us if you need help.</p>";
-    const items = session.line_items?.data ?? [];
     const itemRows = items
       .map((item) => {
         const name = escapeHtml(item.description ?? "Store item");
@@ -145,7 +175,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     await stripe.checkout.sessions.update(session.id, {
       metadata: {
-        ...session.metadata,
+        ...orderMetadata,
         order_confirmation_email_sent: "true",
       },
     });
