@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "tinacms dev --datalayer-port 9321 -c \"astro dev\"",
-    "build": "tinacms build --datalayer-port 9322 && astro build",
+    "build": "tinacms build --skip-cloud-checks --datalayer-port 9322 && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
