@@ -4,9 +4,11 @@ import type { NewsQuery, NewsQueryVariables } from "../__generated__/types";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import FormattedDate from "../../src/components/react/FormattedDate.tsx";
 import ButtonComponent from "../components/ButtonComponent.tsx";
+import VideoEmbed from "../../src/components/VideoEmbed";
 
 const components = {
   ButtonComponent,
+  VideoEmbed,
 };
 
 type Props = {

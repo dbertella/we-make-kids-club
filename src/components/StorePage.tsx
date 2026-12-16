@@ -2,8 +2,11 @@ import { useEffect, useState } from "react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { tinaField, useTina } from "tinacms/dist/react";
 import type { PageQuery, PageQueryVariables } from "../../tina/__generated__/types";
+import VideoEmbed from "./VideoEmbed";
 import type { Product } from "../data/products";
 import { readCart, writeCart } from "../utils/cart";
+
+const videoEmbedComponents = { VideoEmbed };
 
 interface StorePageProps {
   products: Product[];
@@ -49,7 +52,10 @@ export default function StorePage(props: StorePageProps) {
       </header>
       {page.body && (
         <section className="store-intro" data-tina-field={tinaField(page, "body")}>
-          <TinaMarkdown content={page.body} />
+          <TinaMarkdown
+            content={page.body}
+            components={videoEmbedComponents}
+          />
         </section>
       )}
 

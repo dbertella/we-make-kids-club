@@ -2,9 +2,11 @@ import { tinaField, useTina } from "tinacms/dist/react";
 import type { PageQuery, PageQueryVariables } from "../__generated__/types";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import ButtonComponent from "../components/ButtonComponent.tsx";
+import VideoEmbed from "../../src/components/VideoEmbed";
 
 const components = {
   ButtonComponent,
+  VideoEmbed,
 };
 
 type Props = {

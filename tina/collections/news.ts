@@ -82,6 +82,24 @@ export const EventCollection: Collection = {
             },
           ],
         },
+        {
+          name: "VideoEmbed",
+          label: "Video embed",
+          fields: [
+            {
+              name: "videoUrl",
+              label: "YouTube or Vimeo URL",
+              type: "string",
+              required: true,
+            },
+            {
+              name: "title",
+              label: "Video title",
+              type: "string",
+              required: true,
+            },
+          ],
+        },
       ],
     },
   ],

@@ -5,6 +5,9 @@ import type {
   PageTestimonial,
 } from "../__generated__/types";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
+import VideoEmbed from "../../src/components/VideoEmbed";
+
+const components = { VideoEmbed };
 
 type Props = {
   variables: PageQueryVariables;
@@ -72,7 +75,7 @@ const HomePage = (props: Props) => {
 
       <main>
         <section data-tina-field={tinaField(page, "body")}>
-          <TinaMarkdown content={page.body} />
+          <TinaMarkdown content={page.body} components={components} />
         </section>
         <section data-tina-field={tinaField(page, "cta")} className="cta">
           <a href={page.cta?.url} className="button">

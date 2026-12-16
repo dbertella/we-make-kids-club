@@ -72,6 +72,26 @@ export const ProductsCollection: Collection = {
       type: "rich-text",
       isBody: true,
       description: "Write the product details and add more images where useful.",
+      templates: [
+        {
+          name: "VideoEmbed",
+          label: "Video embed",
+          fields: [
+            {
+              name: "videoUrl",
+              label: "YouTube or Vimeo URL",
+              type: "string",
+              required: true,
+            },
+            {
+              name: "title",
+              label: "Video title",
+              type: "string",
+              required: true,
+            },
+          ],
+        },
+      ],
     },
   ],
 };

@@ -2,8 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { tinaField, useTina } from "tinacms/dist/react";
 import type { ProductsQuery, ProductsQueryVariables } from "../../tina/__generated__/types";
+import VideoEmbed from "./VideoEmbed";
 import { toProduct, type Product } from "../data/products";
 import { readCart, writeCart } from "../utils/cart";
+
+const videoEmbedComponents = { VideoEmbed };
 
 interface ProductDetailPageProps {
   products: Product[];
@@ -99,7 +102,10 @@ export default function ProductDetailPage(props: ProductDetailPageProps) {
         />
         <div className="prose" data-tina-field={tinaField(productContent, "body")}>
           {product.body ? (
-            <TinaMarkdown content={product.body} />
+            <TinaMarkdown
+              content={product.body}
+              components={videoEmbedComponents}
+            />
           ) : null}
         </div>
         <footer
