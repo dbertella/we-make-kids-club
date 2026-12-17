@@ -24,8 +24,8 @@ export async function appendData(
   auth: Auth.OAuth2Client,
   values: (string | number)[][]
 ): Promise<void> {
-  const spreadsheetId = import.meta.env.GOOGLE_SHEETS_ID;
-  const range = import.meta.env.WRITE_GOOGLE_SHEETS_RANGE;
+  const spreadsheetId = process.env.GOOGLE_SHEETS_ID;
+  const range = process.env.WRITE_GOOGLE_SHEETS_RANGE;
   if (!spreadsheetId || !range) {
     throw new Error("Missing Google Sheets spreadsheet ID or write range");
   }
@@ -44,8 +44,8 @@ export async function appendOrderRow(
   values: (string | number)[],
   orderReference: string,
 ): Promise<void> {
-  const spreadsheetId = import.meta.env.ORDERS_GOOGLE_SHEETS_ID;
-  const range = import.meta.env.ORDERS_GOOGLE_SHEETS_RANGE || "Orders!A:F";
+  const spreadsheetId = process.env.ORDERS_GOOGLE_SHEETS_ID;
+  const range = process.env.ORDERS_GOOGLE_SHEETS_RANGE || "Orders!A:F";
   const sheetNameEnd = range.lastIndexOf("!");
   if (!spreadsheetId || sheetNameEnd === -1) {
     throw new Error(
@@ -62,7 +62,10 @@ export async function appendOrderRow(
   const alreadyRecorded = orderReferences.data.values?.some(
     ([reference]) => reference === orderReference,
   );
-  if (alreadyRecorded) return;
+  if (alreadyRecorded) {
+    console.info(`Order already exists in Google Sheets: ${orderReference}`);
+    return;
+  }
 
   const result = await sheets.spreadsheets.values.append({
     spreadsheetId,
@@ -70,19 +73,5 @@ export async function appendOrderRow(
     valueInputOption: "RAW",
     requestBody: { values: [values] },
   });
-  console.log(`Order row appended: ${result.data.updates?.updatedRange}`);
+  console.info(`Order row appended: ${result.data.updates?.updatedRange}`);
 }
-
-// async function readData(auth: Auth.OAuth2Client) {
-//   const sheets = google.sheets({ version: "v4", auth });
-//   const res = await sheets.spreadsheets.values.get({
-//     spreadsheetId: import.meta.env.GOOGLE_SHEETS_ID as string,
-//     range: import.meta.env.READ_GOOGLE_SHEETS_RANGE as string,
-//   });
-//   const rows = res.data.values;
-//   if (!rows || rows.length === 0) {
-//     console.log("No data found.");
-//     return;
-//   }
-//   return res;
-// }

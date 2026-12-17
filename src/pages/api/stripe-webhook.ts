@@ -54,6 +54,12 @@ export const POST: APIRoute = async ({ request }) => {
     return Response.json({ received: true });
   }
 
+  console.info("Received Stripe Checkout event for order processing", {
+    eventId: event.id,
+    eventType: event.type,
+    livemode: event.livemode,
+  });
+
   try {
     const completedSession = event.data.object as Stripe.Checkout.Session;
     const session = await stripe.checkout.sessions.retrieve(completedSession.id, {
