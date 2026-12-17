@@ -167,8 +167,9 @@
 }
 
 .store button:disabled,
-.cart-checkout:disabled {
-  cursor: wait;
+.cart-checkout:disabled,
+.product-detail-add-button:disabled {
+  cursor: not-allowed;
   opacity: 0.7;
 }
 
@@ -248,6 +249,11 @@
 .cart-item-info p {
   margin-bottom: 0;
   font-weight: 700;
+}
+
+.cart-item-info .cart-item-sold-out {
+  color: var(--error);
+  font-weight: 600;
 }
 
 .cart-quantity {

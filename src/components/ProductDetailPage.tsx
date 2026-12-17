@@ -73,17 +73,26 @@ export default function ProductDetailPage(props: ProductDetailPageProps) {
     <button
       className="product-detail-add-button"
       type="button"
+      disabled={product.soldOut === true}
       onClick={() => writeCart([...readCart(products), product])}
-      aria-label={`Add ${product.name} to cart${quantity ? `, ${quantity} currently in cart` : ""}`}
+      aria-label={
+        product.soldOut === true
+          ? `${product.name} is sold out`
+          : `Add ${product.name} to cart${quantity ? `, ${quantity} currently in cart` : ""}`
+      }
     >
-      <span>Add to cart</span>
-      <span
-        className="product-add-price"
-        data-tina-field={tinaField(productContent, "price")}
-      >
-        {formatPrice(product.price)}
-      </span>
-      {quantity > 0 && <span className="product-cart-count">{quantity}</span>}
+      <span>{product.soldOut === true ? "Sold out" : "Add to cart"}</span>
+      {product.soldOut !== true && (
+        <span
+          className="product-add-price"
+          data-tina-field={tinaField(productContent, "price")}
+        >
+          {formatPrice(product.price)}
+        </span>
+      )}
+      {product.soldOut !== true && quantity > 0 && (
+        <span className="product-cart-count">{quantity}</span>
+      )}
     </button>
   );
 

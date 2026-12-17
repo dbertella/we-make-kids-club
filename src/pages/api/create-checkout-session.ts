@@ -55,6 +55,9 @@ export const POST: APIRoute = async ({ request }) => {
       if (!product) {
         return Response.json({ error: 'One or more products are invalid' }, { status: 400 });
       }
+      if (product.soldOut === true) {
+        return Response.json({ error: `${product.name} is sold out` }, { status: 409 });
+      }
 
       const quantity = (quantitiesByProduct.get(product.id)?.quantity ?? 0) + item.quantity;
       if (quantity > MAX_QUANTITY) {

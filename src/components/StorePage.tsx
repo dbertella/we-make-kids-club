@@ -65,6 +65,7 @@ export default function StorePage(props: StorePageProps) {
       >
         {products.map((product) => {
           const quantity = cart.filter((item) => item.id === product.id).length;
+          const soldOut = product.soldOut === true;
           return (
             <article className="product-card" key={product.id}>
               <a className="product-image-link" href={`/shop/${product.slug}`}>
@@ -81,16 +82,21 @@ export default function StorePage(props: StorePageProps) {
                   <button
                     className="product-add-button"
                     type="button"
+                    disabled={soldOut}
                     onClick={() => {
                       const updatedCart = [...readCart(products), product];
                       writeCart(updatedCart);
                       setCart(updatedCart);
                     }}
-                    aria-label={`Add ${product.name} to cart${quantity ? `, ${quantity} currently in cart` : ""}`}
+                    aria-label={
+                      soldOut
+                        ? `${product.name} is sold out`
+                        : `Add ${product.name} to cart${quantity ? `, ${quantity} currently in cart` : ""}`
+                    }
                   >
-                    <span>Add to cart</span>
-                    <span className="product-add-price">{formatPrice(product.price)}</span>
-                    {quantity > 0 && <span className="product-cart-count">{quantity}</span>}
+                    <span>{soldOut ? "Sold out" : "Add to cart"}</span>
+                    {!soldOut && <span className="product-add-price">{formatPrice(product.price)}</span>}
+                    {!soldOut && quantity > 0 && <span className="product-cart-count">{quantity}</span>}
                   </button>
                 </div>
               </div>

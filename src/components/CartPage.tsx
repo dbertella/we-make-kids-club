@@ -116,6 +116,7 @@ export default function CartPage({ products }: CartPageProps) {
     }
     return items;
   }, []);
+  const hasSoldOutItems = cartItems.some(({ product }) => product.soldOut === true);
 
   const changeQuantity = (product: Product, change: number) => {
     if (change > 0) {
@@ -131,6 +132,10 @@ export default function CartPage({ products }: CartPageProps) {
 
   const handleCheckout = async () => {
     if (cart.length === 0 || isCheckingOut) return;
+    if (hasSoldOutItems) {
+      setError("Remove sold-out items before checkout.");
+      return;
+    }
 
     setIsCheckingOut(true);
     setError("");
@@ -189,24 +194,28 @@ export default function CartPage({ products }: CartPageProps) {
                 <div className="cart-item-info">
                   <h2>{product.name}</h2>
                   <p>{formatPrice(product.price)}</p>
-                  <div className="cart-quantity" role="group" aria-label={`${product.name} quantity`}>
-                    <button
-                      type="button"
-                      aria-label={`Decrease ${product.name} quantity`}
-                      disabled={quantity === 1}
-                      onClick={() => changeQuantity(product, -1)}
-                    >
-                      &minus;
-                    </button>
-                    <span aria-live="polite">{quantity}</span>
-                    <button
-                      type="button"
-                      aria-label={`Increase ${product.name} quantity`}
-                      onClick={() => changeQuantity(product, 1)}
-                    >
-                      +
-                    </button>
-                  </div>
+                  {product.soldOut === true ? (
+                    <p className="cart-item-sold-out">Sold out — remove to continue checkout.</p>
+                  ) : (
+                    <div className="cart-quantity" role="group" aria-label={`${product.name} quantity`}>
+                      <button
+                        type="button"
+                        aria-label={`Decrease ${product.name} quantity`}
+                        disabled={quantity === 1}
+                        onClick={() => changeQuantity(product, -1)}
+                      >
+                        &minus;
+                      </button>
+                      <span aria-live="polite">{quantity}</span>
+                      <button
+                        type="button"
+                        aria-label={`Increase ${product.name} quantity`}
+                        onClick={() => changeQuantity(product, 1)}
+                      >
+                        +
+                      </button>
+                    </div>
+                  )}
                 </div>
                 <button
                   className="cart-remove"
@@ -225,7 +234,12 @@ export default function CartPage({ products }: CartPageProps) {
               Clear cart
             </button>
             <p><span>Subtotal</span><strong>{formatPrice(total)}</strong></p>
-            <button className="cart-checkout" type="button" onClick={handleCheckout} disabled={isCheckingOut}>
+            <button
+              className="cart-checkout"
+              type="button"
+              onClick={handleCheckout}
+              disabled={isCheckingOut || hasSoldOutItems}
+            >
               {isCheckingOut ? "Redirecting..." : `Checkout · ${formatPrice(total)}`}
             </button>
             {error && <p className="cart-error" role="alert">{error}</p>}
