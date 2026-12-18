@@ -7,12 +7,15 @@ import {
   createCheckoutAccessToken,
 } from '../../utils/checkout-session-access';
 import { createOrderReference } from '../../utils/order-reference';
+import { getShopSettings } from '../../utils/shop-settings';
 
 export const prerender = false;
 
 const stripe = new Stripe(import.meta.env.STRIPE_SECRET_KEY);
 const MAX_QUANTITY = 10;
 const siteUrl = process.env.SITE_URL || 'https://wemakekidsclub.com';
+const defaultShippingOptionLabel =
+  'Free UK launch delivery (dispatches in 3-5 working days)';
 
 export const POST: APIRoute = async ({ request }) => {
   try {
@@ -68,6 +71,8 @@ export const POST: APIRoute = async ({ request }) => {
 
     const validCatalogItems = Array.from(quantitiesByProduct.values());
     const orderReference = createOrderReference();
+    const { announcement: shopAnnouncement, shippingOptionLabel } =
+      await getShopSettings();
 
     const session = await stripe.checkout.sessions.create({
       client_reference_id: orderReference,
@@ -85,10 +90,13 @@ export const POST: APIRoute = async ({ request }) => {
           shipping_rate_data: {
             type: 'fixed_amount',
             fixed_amount: { amount: 0, currency: 'gbp' },
-            display_name: 'Free UK launch delivery (dispatches in 3-5 working days)',
+            display_name: shippingOptionLabel || defaultShippingOptionLabel,
           },
         },
       ],
+      ...(shopAnnouncement
+        ? { custom_text: { submit: { message: shopAnnouncement } } }
+        : {}),
       line_items: validCatalogItems.map((item) => ({
         price_data: {
           currency: 'gbp',

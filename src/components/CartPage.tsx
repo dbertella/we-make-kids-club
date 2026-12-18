@@ -12,6 +12,7 @@ const CHECKOUT_SESSION_KEY = "wemakekidsclub-checkout-session";
 
 interface CartPageProps {
   products: Product[];
+  shopAnnouncement?: string;
 }
 
 const isCheckoutCartItem = (
@@ -27,7 +28,7 @@ const isCheckoutCartItem = (
   item.quantity >= 1 &&
   item.quantity <= 10;
 
-export default function CartPage({ products }: CartPageProps) {
+export default function CartPage({ products, shopAnnouncement }: CartPageProps) {
   const [cart, setCart] = useState<Product[]>([]);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [error, setError] = useState("");
@@ -177,6 +178,11 @@ export default function CartPage({ products }: CartPageProps) {
       <header className="cart-heading">
         <h1>Your cart</h1>
         <p>{cart.length} {cart.length === 1 ? "item" : "items"}</p>
+        {shopAnnouncement && (
+          <p className="store-announcement" role="note">
+            {shopAnnouncement}
+          </p>
+        )}
       </header>
 
       {cart.length === 0 ? (

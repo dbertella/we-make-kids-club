@@ -3,16 +3,22 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import CartPage from "../../components/CartPage.tsx";
 import { toProduct } from "../../data/products";
+import { getShopSettings } from "../../utils/shop-settings";
 
 const products = (await getCollection("products")).map(
   (entry: CollectionEntry<"products">) =>
     toProduct({ ...entry.data, slug: entry.id }),
 );
+const { announcement: shopAnnouncement } = await getShopSettings();
 ---
 
 <SiteLayout
   title="Your Cart | We Make Kids Club"
   description="Review your We Make Kids Club store cart and continue to secure checkout."
 >
-  <CartPage products={products} client:load />
+  <CartPage
+    products={products}
+    shopAnnouncement={shopAnnouncement}
+    client:load
+  />
 </SiteLayout>

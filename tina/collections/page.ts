@@ -31,6 +31,26 @@ export const PageCollection: Collection = {
       type: "string",
     },
     {
+      name: "shopAnnouncementEnabled",
+      label: "Show shop announcement",
+      type: "boolean",
+      description: "Controls whether the shop announcement is displayed.",
+    },
+    {
+      name: "shopAnnouncementText",
+      label: "Shop announcement text",
+      type: "string",
+      ui: {
+        component: "textarea",
+      },
+    },
+    {
+      name: "shopShippingOptionLabel",
+      label: "Checkout shipping option label",
+      type: "string",
+      description: "Text shown for the delivery option in Stripe Checkout.",
+    },
+    {
       name: "body",
       type: "rich-text",
       isBody: true,

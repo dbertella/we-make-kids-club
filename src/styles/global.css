@@ -14,8 +14,8 @@
   --border: #e1e6df;
   --text-muted: #626262;
   --error: #a32121;
-  --primary-font: "Poppins", serif;
-  --header-font: "Cherry Bomb One", serif;
+  --primary-font: "Poppins", sans-serif;
+  --header-font: "Cherry Bomb One", sans-serif;
   --black: 15, 18, 25;
   --gray: 96, 115, 159;
   --gray-light: 229, 233, 240;

@@ -29,6 +29,7 @@ export default function StorePage(props: StorePageProps) {
   });
   const { products } = props;
   const page = data.page;
+  const announcement = page.shopAnnouncementText?.trim();
   const [cart, setCart] = useState<Product[]>([]);
 
   useEffect(() => {
@@ -48,6 +49,15 @@ export default function StorePage(props: StorePageProps) {
         <h1 data-tina-field={tinaField(page, "title")}>{page.title}</h1>
         {page.subtitle && (
           <p data-tina-field={tinaField(page, "subtitle")}>{page.subtitle}</p>
+        )}
+        {page.shopAnnouncementEnabled && announcement && (
+          <p
+            className="store-announcement"
+            data-tina-field={tinaField(page, "shopAnnouncementText")}
+            role="note"
+          >
+            {announcement}
+          </p>
         )}
       </header>
       {page.body && (

@@ -27,6 +27,21 @@
   color: var(--text-muted);
 }
 
+.store-heading .store-announcement,
+.cart-heading .store-announcement {
+  max-width: 760px;
+  margin: 1.25rem auto 0;
+  border: 2px solid rgb(var(--orange));
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  background: rgba(var(--orange), 0.2);
+  color: var(--secondary);
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));

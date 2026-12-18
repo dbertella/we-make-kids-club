@@ -13,15 +13,14 @@ export interface Product {
 
 export interface ProductContent extends Omit<Product, "id" | "slug" | "soldOut"> {
   productId: string;
+  soldOut?: boolean | null;
 }
 
-const temporarilySoldOutProductIds = new Set(["prod-005"]);
-
 export function toProduct(product: ProductContent & Pick<Product, "slug">): Product {
-  const { productId, ...details } = product;
+  const { productId, soldOut, ...details } = product;
   return {
     ...details,
-    soldOut: temporarilySoldOutProductIds.has(productId),
+    soldOut: soldOut === true,
     id: productId,
   };
 }

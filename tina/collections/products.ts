@@ -19,6 +19,13 @@ export const ProductsCollection: Collection = {
       description: "Keep this ID stable so existing cart items remain valid.",
     },
     {
+      name: "soldOut",
+      label: "Sold out",
+      type: "boolean",
+      required: true,
+      description: "Prevents this product from being added to the cart or checked out.",
+    },
+    {
       name: "sortOrder",
       label: "Display order",
       type: "number",

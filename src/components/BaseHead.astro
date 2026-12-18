@@ -7,6 +7,9 @@ import { ClientRouter } from "astro:transitions";
 import "@fontsource/cherry-bomb-one";
 import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/700.css";
+import cherryBombOneFont from "@fontsource/cherry-bomb-one/files/cherry-bomb-one-latin-400-normal.woff2";
+import poppinsRegularFont from "@fontsource/poppins/files/poppins-latin-400-normal.woff2";
+import poppinsBoldFont from "@fontsource/poppins/files/poppins-latin-700-normal.woff2";
 
 interface Props {
   title: string;
@@ -52,6 +55,9 @@ const { title, description, image = "/wemakekidsclub.png" } = Astro.props;
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preload" href={poppinsRegularFont} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={poppinsBoldFont} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={cherryBombOneFont} as="font" type="font/woff2" crossorigin />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
 
