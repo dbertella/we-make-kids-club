@@ -22,8 +22,10 @@ export const ProductsCollection: Collection = {
       name: "soldOut",
       label: "Sold out",
       type: "boolean",
-      required: true,
       description: "Prevents this product from being added to the cart or checked out.",
+      ui: {
+        defaultValue: false,
+      },
     },
     {
       name: "sortOrder",
